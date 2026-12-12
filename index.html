@@ -63,6 +63,18 @@ nav div{background:#111;border-color:var(--soft)}nav button{color:#fff;font-size
 #print table{width:100%;min-width:0;border-collapse:collapse;font-size:11pt}#print td,#print th{border:0;padding:2px 0;vertical-align:top;text-align:left;font-weight:600}
 #print .lh{text-align:center;font:26pt 'Archivo Black',sans-serif}#print .lh img{width:30mm;display:block;margin:auto}#print .ad{border-bottom:1.5px solid #111;padding-bottom:2mm;margin-bottom:5mm;font-family:Arimo,sans-serif}
 #print h3{font-size:12pt;text-decoration:underline;margin:4mm 0 2mm}#print .c{text-align:center}#print .n{text-align:right;white-space:nowrap}#print tr{break-inside:avoid}#print .b td{font-weight:800;font-size:13pt}}
+.saved{border-top:1px solid var(--line);padding:12px 0;display:grid;gap:6px}td button{font-size:12px;padding:2px 8px}
+@media screen{html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-size:13.5px;font-weight:400;line-height:1.55}
+h2{font-size:15px;font-weight:700;border-bottom-width:2px;padding-bottom:3px}
+label{font-size:12px;font-weight:400;color:#d4d4d4}input,select,textarea{font-weight:500;border-width:1px;padding:7px 10px;border-radius:10px}
+button{font-weight:600}.main{font-size:14px;font-weight:700;text-shadow:none;border-width:1px}
+section{padding:13px}.calc,.amt{font-size:15px}
+.total b{font-size:26px;text-shadow:none}.total{font-weight:600}
+.hero h1{font-size:clamp(32px,10vw,46px);-webkit-text-stroke-width:4px}.hero h2{font-size:clamp(16px,5vw,23px)}.hero p{font-size:14px}
+.works span{font-size:11.5px;font-weight:600;border-width:1px}
+nav button{font-size:11px;font-weight:500}nav button[aria-current="page"]{font-weight:700}nav svg{width:20px;height:20px}
+table{font-size:12px}}
 </style>
 <style>body{margin:0}[hidden]{display:none!important}</style>
 </head>
@@ -82,8 +94,11 @@ nav div{background:#111;border-color:var(--soft)}nav button{color:#fff;font-size
 <button class="main wide" id="add">බිලට එකතු කරන්න</button>
 <div class="wide" id="msg" role="status"></div></div></section><section><h2>බිලේ පේළි</h2><div id="rows"></div>
 <div class="btns"><button id="blank">+ හිස් පේළියක්</button><button id="head">+ උප මාතෘකාවක්</button><button id="clear">අලුත් බිලක්</button></div></section><section><label>අත්තිකාරම් මුදල<input id="adv" type="number" inputmode="decimal" step="any"></label>
-<div class="tot">එකතුව: <span id="sum"></span><br>ඉතිරිය: <span id="bal"></span></div></section><section><div class="btns"><button class="main" id="sharp">පැහැදිලි PDF (Save as PDF)</button><button id="pdf">කෙලින්ම ෆයිල් එක ගන්න</button></div><div id="pmsg" role="status"></div><div id="prev"></div></section></div>
-<div class="page" id="v-price" hidden><section><h2>මිල ලැයිස්තුව</h2><p>ගාන වෙනස් කළොත් මේ ෆෝන් එකේ මතක තියාගන්නවා.</p><div class="scroll"><table id="pl"></table></div></section></div>
+<div class="tot">එකතුව: <span id="sum"></span><br>ඉතිරිය: <span id="bal"></span></div></section><section><div class="btns"><button class="main" id="sharp">පැහැදිලි PDF (Save as PDF)</button><button id="pdf">කෙලින්ම ෆයිල් එක ගන්න</button></div><div id="pmsg" role="status"></div><div class="btns" style="margin-top:8px"><button id="keep">බිල සේව් කරන්න</button><button class="main" id="next">සේව් කරලා අලුත් බිලක්</button></div><div id="kmsg" role="status"></div><div id="prev"></div></section></div>
+<div class="page" id="v-saved" hidden><section><h2>සේව් කරපු බිල්</h2><p>මේවා තියෙන්නේ මේ ෆෝන් එකේ විතරයි.</p><div id="smsg2" role="status"></div><div id="saved"></div></section></div>
+<div class="page" id="v-price" hidden><section><h2>මිල ලැයිස්තුව</h2><p>ගාන වෙනස් කළොත් මේ ෆෝන් එකේ මතක තියාගන්නවා.</p><div class="scroll"><table id="pl"></table></div></section><section><h2>අලුත් වැඩක් එකතු කරන්න</h2><div class="g"><label class="wide">වැඩේ නම<input id="nName"></label><label class="wide">මිනුම (උදා: වර්ග අඩි)<input id="nUnit"></label>
+<label>බිම් මහල<input id="n0" type="number" inputmode="decimal" step="any"></label><label>දෙවන මහල<input id="n1" type="number" inputmode="decimal" step="any"></label><label>තෙවන මහල<input id="n2" type="number" inputmode="decimal" step="any"></label>
+<button class="main wide" id="addItem">ලිස්ට් එකට දාන්න</button><div class="wide" id="imsg" role="status"></div></div></section></div>
 <div class="page" id="v-set" hidden><section><h2>සැකසුම්</h2><div class="btns"><button id="demo">ඩිමෝ බිල එක පෙන්වන්න</button><button id="reset">මුල් මිල ගණන් ආපහු ගන්න</button></div><div id="smsg" role="status"></div></section>
 <section><h2>ෆෝන් එකට install කරන්න</h2><p>GitHub Pages ලින්ක් එක Chrome එකෙන් අරින්න. ඊට පස්සේ ⋮ මෙනුවෙන් “Add to Home screen” හෝ “Install app” ඔබන්න.</p></section></div>
 </main>
@@ -129,11 +144,31 @@ const P=`නූල් ගැසීම||15000
 පේන්ට් කිරීම|වර්ග අඩි|25|225|225
 දළඹ පේන්ට් කිරීම|වර්ග අඩි|40|40|40
 වැහි ගාඩිය දැමීම|දික් අඩි|600|600|60
-පඩිපෙළ දැමීම|සම්පූර්ණ|75000|80000|85000`.split('\n').map(l=>{const[n,u,...r]=l.split('|');return{n,u,r:[0,1,2].map(i=>r[i]||'')}});
+පඩිපෙළ දැමීම|සම්පූර්ණ|75000|80000|85000
+පේන්ට්: පොටි කෝට් 02 ඇද කපා පිලර් කිරීම|වර්ග අඩි|35|35|35
+පේන්ට්: පොටි කෝට් 02 ඇද කපා පිලර් කිරීම සහ තීන්ත ආලේප කිරීම|වර්ග අඩි|55|55|55
+පේන්ට්: තීන්ත කෝට් 02 ආලේප කිරීම (ඇතුළත)|වර්ග අඩි|20|20|20
+පේන්ට්: තීන්ත කෝට් 02 ආලේප කිරීම (පිටත)|වර්ග අඩි|25|25|25
+පේන්ට්: වහල සෝදා තීන්ත ආලේප කිරීම|වර්ග අඩි|35|35|35
+පේන්ට්: දොර ජනෙල් වෝටර් බේස් කිරීම (එක පැත්තක්)|වර්ග අඩි|280|280|280
+පේන්ට්: ටයිටේනියම්|වර්ග අඩි|220|220|220
+පේන්ට්: වෝටර් ප්‍රූෆ් කිරීම|වර්ග අඩි|90|90|90`.split('\n').map(l=>{const[n,u,...r]=l.split('|');return{n,u,r:[0,1,2].map(i=>r[i]||'')}});
 const $=id=>document.getElementById(id),F=['බිම් මහල','දෙවන මහල','තෙවන මහල'];
-const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}};
 const DEF=P.map(p=>[...p.r]);
 (store.get('rates')||[]).forEach((r,i)=>{if(P[i]&&Array.isArray(r))P[i].r=r});
+
+const BASE=P.length;
+function savePrices(){store.set('rates',P.slice(0,BASE).map(x=>x.r));return store.set('extra',P.slice(BASE))}
+(store.get('extra')||[]).forEach(p=>{if(p&&p.n&&Array.isArray(p.r))P.push(p)});
+function renderPrices(){
+ const old=$('pick').value;
+ $('pick').replaceChildren(...P.map((p,i)=>el('option',{value:i,textContent:p.n+(p.u?' — '+p.u:'')})));
+ if(P[old])$('pick').value=old;
+ $('pl').replaceChildren(el('tr',{},...['වැඩේ',...F].map(t=>el('th',{textContent:t}))),...P.map((p,i)=>{
+  const name=el('td',{textContent:p.n});
+  if(i>=BASE){let armed;name.append(' ',el('button',{textContent:'මකන්න',onclick(e){if(!armed){armed=1;e.target.textContent='ආයෙත් ඔබන්න';return}P.splice(i,1);savePrices();renderPrices();fill()}}))}
+  return el('tr',{},name,...[0,1,2].map(f=>el('td',{},el('input',{id:`p${i}_${f}`,type:'number',step:'any',ariaLabel:p.n+' '+F[f],value:p.r[f],oninput:e=>{p.r[f]=e.target.value;savePrices();fill()}}))))}))}
 const R=(d,q,r)=>({d,q,r}),H=d=>({d,h:1});
 const empty=()=>({cust:'',title:'නිවසේ අවසන් කළ වැඩ සඳහා මුදල් ලබා ගැනීම',adv:'',rows:[]});
 const sample=()=>({cust:'',title:'නිවසේ අවසන් කළ වැඩ සඳහා මුදල් ලබා ගැනීම',adv:400000,rows:[
@@ -203,27 +238,48 @@ function buildPrint(){
  $('print').replaceChildren(el('table',{},head,body))}
 addEventListener('beforeprint',buildPrint);
 $('sharp').onclick=()=>{buildPrint();print()};
-$('pick').append(...P.map((p,i)=>el('option',{value:i,textContent:p.n+(p.u?' — '+p.u:'')})));
 $('add').onclick=()=>{const p=P[$('pick').value],f=+$('floor').value,q=$('q').value||1,r=$('price').value;
  S.rows.push(R(`${F[f]} ${p.n}${p.u&&p.u!=='01'?' '+p.u:''}`,q,r));$('msg').textContent=r?'පේළිය බිලේ අන්තිමට එකතු වුණා.':'ගාන දාලා නැහැ. පේළියේ "එකක ගාන" පුරවන්න.';$('q').value='';fill();render()};
 function calc(){$('calc').textContent='= රු. '+m(amt({q:$('q').value,r:$('price').value}))}
 function fill(){$('price').value=P[$('pick').value].r[+$('floor').value];calc()}
 $('pick').onchange=$('floor').onchange=fill;$('q').oninput=$('price').oninput=calc;
-const TABS=[['home','මුල් පිටුව','M3 11l9-8 9 8M5 10v10h14V10'],['bill','බිල','M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6'],['price','මිල','M4 6h16M4 12h16M4 18h16'],['set','සැකසුම්','M4 7h16M4 17h16M9 4v6M15 14v6']];
+const TABS=[['home','මුල් පිටුව','M3 11l9-8 9 8M5 10v10h14V10'],['bill','බිල','M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6'],['saved','සේව්','M5 3h11l3 3v15H5zM8 3v6h8M8 21v-7h8v7'],['price','මිල','M4 6h16M4 12h16M4 18h16'],['set','සැකසුම්','M4 7h16M4 17h16M9 4v6M15 14v6']];
 function go(v){for(const [k] of TABS){$('v-'+k).hidden=k!==v;$('n-'+k).toggleAttribute('aria-current',false)}$('n-'+v).setAttribute('aria-current','page');scrollTo(0,0)}
 document.querySelector('nav div').append(...TABS.map(([k,n,d])=>{const b=el('button',{id:'n-'+k,onclick:()=>go(k)});b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${n}`;return b}));
 document.querySelector('[data-go]').onclick=()=>go('bill');go('home');
 let armedDemo;
 $('demo').onclick=()=>{if(S.rows.length&&!armedDemo){armedDemo=1;$('smsg').textContent='දැන් තියෙන බිල මැකෙනවා. ආයෙත් ඔබන්න.';return}armedDemo=0;$('smsg').textContent='';S=sample();sync();render();go('bill')};
-$('reset').onclick=()=>{P.forEach((p,i)=>{p.r=[...DEF[i]];p.r.forEach((v,f)=>$(`p${i}_${f}`).value=v)});store.set('rates',P.map(x=>x.r));fill();$('smsg').textContent='මුල් ගාන් ආවා.'};
+$('reset').onclick=()=>{P.slice(0,BASE).forEach((p,i)=>{p.r=[...DEF[i]];p.r.forEach((v,f)=>$(`p${i}_${f}`).value=v)});savePrices();fill();$('smsg').textContent='මුල් ගාන් ආවා.'};
 $('blank').onclick=()=>{S.rows.push(R('','',''));render()};
 $('head').onclick=()=>{S.rows.push(H(''));render()};
-let armed;
-$('clear').onclick=e=>{const b=e.target;if(!armed){armed=1;b.textContent='ඔක්කොම මැකෙනවා. ආයෙත් ඔබන්න';setTimeout(()=>{armed=0;b.textContent='අලුත් බිලක්'},4000);return}armed=0;b.textContent='අලුත් බිලක්';S={cust:'',title:S.title,adv:'',rows:[]};sync();render()};
+$('clear').onclick=()=>newBill($('kmsg'));
 function sync(){for(const k of ['cust','title','adv'])$(k).value=S[k]}
 for(const k of ['cust','title','adv'])$(k).oninput=e=>{S[k]=e.target.value;update()};
-$('pl').append(el('tr',{},...['වැඩේ',...F].map(t=>el('th',{textContent:t}))),...P.map((p,i)=>el('tr',{},el('td',{textContent:p.n}),...[0,1,2].map(f=>el('td',{},el('input',{id:`p${i}_${f}`,type:'number',step:'any',ariaLabel:p.n+' '+F[f],value:p.r[f],oninput:e=>{p.r[f]=e.target.value;store.set('rates',P.map(x=>x.r));fill()}}))))));
+renderPrices();
 sync();render();fill();
+const bills=()=>{const b=store.get('saved');return Array.isArray(b)?b:[]};
+function saveBill(){
+ if(!S.rows.length)return true;
+ S.id=S.id||Date.now();
+ const d=new Date(),date=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+ const ok=store.set('saved',[{id:S.id,date,bill:S},...bills().filter(b=>b.id!==S.id)]);store.set('bill',S);renderSaved();return ok}
+function newBill(msg){
+ if(!saveBill()){msg.textContent='සේව් කරන්න බැරි වුණා. බිල මැකුවේ නැහැ.';return}
+ S=empty();sync();render();msg.textContent='';$('smsg2').textContent='';scrollTo(0,0)}
+function renderSaved(){
+ const list=bills();
+ $('saved').replaceChildren(...(list.length?list.map(b=>{
+  const t=b.bill.rows.reduce((a,x)=>a+(x.h?0:amt(x)),0);let armed;
+  return el('div',{className:'saved'},el('b',{textContent:b.bill.cust.split('\n')[0].trim()||'නමක් නැති බිලක්'}),el('div',{textContent:`${b.date} · එකතුව රු. ${m(t)} · ඉතිරිය රු. ${m(t-(+b.bill.adv||0))}`}),
+   el('div',{className:'btns'},el('button',{className:'main',textContent:'විවෘත කරන්න',onclick(){if(!saveBill()){$('smsg2').textContent='දැන් තියෙන බිල සේව් කරන්න බැරි වුණා.';return}S=JSON.parse(JSON.stringify(b.bill));sync();render();go('bill')}}),
+    el('button',{textContent:'මකන්න',onclick(e){if(!armed){armed=1;e.target.textContent='ආයෙත් ඔබන්න';return}store.set('saved',bills().filter(x=>x.id!==b.id));if(S.id===b.id){delete S.id;store.set('bill',S)}renderSaved()}})))}):[el('p',{textContent:'තවම සේව් කරපු බිල් නැහැ. PDF එකක් ගත්තම බිල මෙතනට එනවා.'})]))}
+$('keep').onclick=()=>{$('kmsg').textContent=!S.rows.length?'බිලේ පේළි නැහැ.':saveBill()?'“සේව්” පිටුවට දැම්මා.':'සේව් කරන්න බැරි වුණා.'};
+$('next').onclick=()=>newBill($('kmsg'));
+$('pdf').addEventListener('click',saveBill);if($('sharp'))$('sharp').addEventListener('click',saveBill);
+$('addItem').onclick=()=>{const n=$('nName').value.trim();if(!n){$('imsg').textContent='වැඩේ නම ලියන්න.';return}
+ P.push({n,u:$('nUnit').value.trim(),r:[0,1,2].map(i=>$('n'+i).value)});const ok=savePrices();renderPrices();$('pick').value=P.length-1;fill();
+ for(const k of ['nName','nUnit','n0','n1','n2'])$(k).value='';$('imsg').textContent=ok?'ලිස්ට් එකට එකතු වුණා.':'සේව් කරන්න බැරි වුණා.'};
+renderSaved();
 logo.onload=preview;logo.src=LOGO;
 document.fonts.ready.then(async()=>{await Promise.allSettled(["22px 'Noto Sans Sinhala'","700 22px 'Noto Sans Sinhala'","54px 'Archivo Black'","23px Arimo"].map(f=>document.fonts.load(f,'අ A')));preview()});
 </script>
