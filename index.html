@@ -8,10 +8,10 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&family=Archivo+Black&family=Kaushan+Script&family=Arimo&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&family=Noto+Sans+Tamil:wght@400;700&family=Archivo+Black&family=Kaushan+Script&family=Arimo&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#0a0a0c;--card:#141417;--fg:#f4f4f5;--mute:#a1a1aa;--line:#2a2a30;--accent:#ff5722;--soft:#ffb27a;--on:#fff}
-body{background:var(--bg);color:var(--fg);font:15px/1.6 'Noto Sans Sinhala',sans-serif}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 'Noto Sans Sinhala','Noto Sans Tamil',sans-serif}
 main{max-width:760px;margin:auto;padding-block:12px 110px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .page{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
 h2{font-size:17px;margin:0 0 8px}
@@ -59,7 +59,7 @@ button{font-weight:700}.main{background:linear-gradient(#ff2a2f,#b90d11);border:
 nav div{background:#111;border-color:var(--soft)}nav button{color:#fff;font-size:13px;font-weight:700}nav button[aria-current="page"]{background:var(--soft);color:#000;font-weight:800}
 #print{display:none}
 @page{size:A4;margin:12mm 14mm}
-@media print{:root{color-scheme:light;padding:0}body{background:#fff;color:#111}main,nav{display:none}#print{display:block;font:11pt/1.55 'Noto Sans Sinhala',sans-serif}
+@media print{:root{color-scheme:light;padding:0}body{background:#fff;color:#111}main,nav{display:none}#print{display:block;font:11pt/1.55 'Noto Sans Sinhala','Noto Sans Tamil',sans-serif}
 #print table{width:100%;min-width:0;border-collapse:collapse;font-size:11pt}#print td,#print th{border:0;padding:2px 0;vertical-align:top;text-align:left;font-weight:600}
 #print .lh{text-align:center;font:26pt 'Archivo Black',sans-serif}#print .lh img{width:30mm;display:block;margin:auto}#print .ad{border-bottom:1.5px solid #111;padding-bottom:2mm;margin-bottom:5mm;font-family:Arimo,sans-serif}
 #print h3{font-size:12pt;text-decoration:underline;margin:4mm 0 2mm}#print .c{text-align:center}#print .n{text-align:right;white-space:nowrap}#print tr{break-inside:avoid}#print .b td{font-weight:800;font-size:13pt}}
@@ -94,7 +94,7 @@ table{font-size:12px}}
 <button class="main wide" id="add">බිලට එකතු කරන්න</button>
 <div class="wide" id="msg" role="status"></div></div></section><section><h2>බිලේ පේළි</h2><div id="rows"></div>
 <div class="btns"><button id="blank">+ හිස් පේළියක්</button><button id="head">+ උප මාතෘකාවක්</button><button id="clear">අලුත් බිලක්</button></div></section><section><label>අත්තිකාරම් මුදල<input id="adv" type="number" inputmode="decimal" step="any"></label>
-<div class="tot">එකතුව: <span id="sum"></span><br>ඉතිරිය: <span id="bal"></span></div></section><section><div class="btns"><button class="main" id="sharp">පැහැදිලි PDF (Save as PDF)</button><button id="pdf">කෙලින්ම ෆයිල් එක ගන්න</button></div><div id="pmsg" role="status"></div><div class="btns" style="margin-top:8px"><button id="keep">බිල සේව් කරන්න</button><button class="main" id="next">සේව් කරලා අලුත් බිලක්</button></div><div id="kmsg" role="status"></div><div id="prev"></div></section></div>
+<div class="tot">එකතුව: <span id="sum"></span><br>ඉතිරිය: <span id="bal"></span></div></section><section><label>බිලේ භාෂාව</label><div class="btns" id="langs" style="margin-bottom:10px"></div><div id="miss"></div><div class="btns"><button class="main" id="sharp">පැහැදිලි PDF (Save as PDF)</button><button id="pdf">කෙලින්ම ෆයිල් එක ගන්න</button></div><div id="pmsg" role="status"></div><div class="btns" style="margin-top:8px"><button id="keep">බිල සේව් කරන්න</button><button class="main" id="next">සේව් කරලා අලුත් බිලක්</button></div><div id="kmsg" role="status"></div><div id="prev"></div></section></div>
 <div class="page" id="v-saved" hidden><section><h2>සේව් කරපු බිල්</h2><p>මේවා තියෙන්නේ මේ ෆෝන් එකේ විතරයි.</p><div id="smsg2" role="status"></div><div id="saved"></div></section></div>
 <div class="page" id="v-price" hidden><section><h2>මිල ලැයිස්තුව</h2><p>ගාන වෙනස් කළොත් මේ ෆෝන් එකේ මතක තියාගන්නවා.</p><div class="scroll"><table id="pl"></table></div></section><section><h2>අලුත් වැඩක් එකතු කරන්න</h2><div class="g"><label class="wide">වැඩේ නම<input id="nName"></label><label class="wide">මිනුම (උදා: වර්ග අඩි)<input id="nUnit"></label>
 <label>බිම් මහල<input id="n0" type="number" inputmode="decimal" step="any"></label><label>දෙවන මහල<input id="n1" type="number" inputmode="decimal" step="any"></label><label>තෙවන මහල<input id="n2" type="number" inputmode="decimal" step="any"></label>
@@ -191,7 +191,7 @@ function render(){
 function wrap(c,text,w){const out=[];let line='';for(const word of String(text).split(' ')){const t=line?line+' '+word:word;if(line&&c.measureText(t).width>w){out.push(line);line=word}else line=t}out.push(line);return out}
 function pages(){
  const W=1240,Ht=1754,out=[];let c,y;
- const si="'Noto Sans Sinhala',sans-serif";
+ const si="'Noto Sans Sinhala','Noto Sans Tamil',sans-serif";
  const text=(s,x,yy,font,al='left',max)=>{c.font=font;c.textAlign=al;c.fillText(s,x,yy,max)};
  const under=(s,x,yy,al)=>{text(s,x,yy,'700 24px '+si,al,1100);const w=Math.min(c.measureText(s).width,1100);c.fillRect(al==='center'?x-w/2:x,yy+8,w,2)};
  const page=()=>{const cv=el('canvas',{width:W*2.5,height:Ht*2.5});out.push(cv);c=cv.getContext('2d');c.scale(2.5,2.5);c.imageSmoothingQuality='high';c.fillStyle='#fff';c.fillRect(0,0,W,Ht);c.fillStyle='#111';
@@ -201,16 +201,16 @@ function pages(){
  const need=h=>{if(y+h>Ht-70)page()};
  page();
  if(S.cust.trim())for(const l of S.cust.trim().split('\n')){need(36);text(l,130,y,'600 23px '+si,'left',1000);y+=36}
- y+=14;need(50);under(S.title,620,y,'center');y+=58;
+ y+=14;need(50);under(L(S.title),620,y,'center');y+=58;
  for(const x of S.rows){
-  if(x.h){need(100);y+=12;under(x.d,130,y);y+=42;continue}
-  c.font='600 22px '+si;const ls=wrap(c,x.d,500),h=ls.length*34+4;need(h);
+  if(x.h){need(100);y+=12;under(L(x.d),130,y);y+=42;continue}
+  c.font='600 22px '+si;const ls=wrap(c,L(x.d),500),h=ls.length*34+4;need(h);
   ls.forEach((l,i)=>text(l,130,y+i*34,'600 22px '+si,'left',500));
   const n='700 23px Arimo,sans-serif';text(`${x.q||0} x ${x.r||0}`,660,y,n,'left',220);text('=',905,y,n);text(m(amt(x)),1150,y,n,'right');y+=h}
  need(150);y+=30;const t=total();
- [['එකතුව',t],['අත්තිකාරම් මුදල්',+S.adv||0],['ඉතිරිය',t-(+S.adv||0)]].forEach(([k,v],i)=>{const w=i===2?'800 ':'600 ';text(k,130,y,w+'600 23px '+si);text('=',660,y,'23px Arimo,sans-serif');text(m(v),1150,y,w+'25px Arimo,sans-serif','right');y+=40});
+ [[L('එකතුව'),t],[L('අත්තිකාරම් මුදල්'),+S.adv||0],[L('ඉතිරිය'),t-(+S.adv||0)]].forEach(([k,v],i)=>{const w=i===2?'800 ':'600 ';text(k,130,y,w+'600 23px '+si);text('=',660,y,'23px Arimo,sans-serif');text(m(v),1150,y,w+'25px Arimo,sans-serif','right');y+=40});
  return out}
-function preview(){$('prev').replaceChildren(...pages())}
+function preview(){renderLang();$('prev').replaceChildren(...pages())}
 function makePdf(cvs){
  const enc=new TextEncoder(),parts=[],off=[];let len=0;
  const put=v=>{const b=typeof v==='string'?enc.encode(v):v;parts.push(b);len+=b.length};
@@ -231,10 +231,10 @@ function buildPrint(){
  const head=el('thead',{},tr('',el('th',{colSpan:4},el('div',{className:'lh'},el('img',{src:logo.src,alt:''}),'SANJAYA CONSTRUCTION'),el('div',{className:'ad'},'Pahalagama, Palagala.',el('br',{}),'Tel: 071 790 1341 / 077 076 3192 / 078 7038868'))));
  const body=el('tbody',{});
  if(S.cust.trim())body.append(tr('',el('td',{colSpan:4,textContent:S.cust.trim(),style:'white-space:pre-line'})));
- body.append(h3(S.title,'c'));
- for(const x of S.rows)body.append(x.h?h3(x.d):tr('',td(x.d),td(`${x.q||0} x ${x.r||0}`),td('='),td(m(amt(x)),'n')));
+ body.append(h3(L(S.title),'c'));
+ for(const x of S.rows)body.append(x.h?h3(L(x.d)):tr('',td(L(x.d)),td(`${x.q||0} x ${x.r||0}`),td('='),td(m(amt(x)),'n')));
  const t=total();body.append(tr('',el('td',{colSpan:4,style:'height:6mm'})));
- [['එකතුව',t],['අත්තිකාරම් මුදල්',+S.adv||0],['ඉතිරිය',t-(+S.adv||0)]].forEach(([k,v],i)=>body.append(tr(i===2?'b':'',td(k),td('='),td(''),td(m(v),'n'))));
+ [[L('එකතුව'),t],[L('අත්තිකාරම් මුදල්'),+S.adv||0],[L('ඉතිරිය'),t-(+S.adv||0)]].forEach(([k,v],i)=>body.append(tr(i===2?'b':'',td(k),td('='),td(''),td(m(v),'n'))));
  $('print').replaceChildren(el('table',{},head,body))}
 addEventListener('beforeprint',buildPrint);
 $('sharp').onclick=()=>{buildPrint();print()};
@@ -280,8 +280,24 @@ $('addItem').onclick=()=>{const n=$('nName').value.trim();if(!n){$('imsg').textC
  P.push({n,u:$('nUnit').value.trim(),r:[0,1,2].map(i=>$('n'+i).value)});const ok=savePrices();renderPrices();$('pick').value=P.length-1;fill();
  for(const k of ['nName','nUnit','n0','n1','n2'])$(k).value='';$('imsg').textContent=ok?'ලිස්ට් එකට එකතු වුණා.':'සේව් කරන්න බැරි වුණා.'};
 renderSaved();
+const TR={"නූල් ගැසීම": ["நூல் அடித்து அளவிடுதல்", "Setting out (line marking)"], "තාවකාලික වාඩි ගැසීම": ["தற்காலிகக் கொட்டகை அமைத்தல்", "Temporary shed construction"], "කළු ගල් බැඳීම": ["கருங்கல் கட்டுதல்", "Rubble masonry"], "අත්තිවාරම් කැපීම": ["அத்திவாரம் வெட்டுதல்", "Foundation excavation"], "අත්තිවාරම් පුරවා තැලීම": ["அத்திவாரம் நிரப்பி இடித்தல்", "Foundation filling and compaction"], "කම්බි බැඳ බේස් දැමීම (3x3)": ["கம்பி கட்டி அடித்தளம் இடுதல் (3x3)", "Reinforced column base (3x3)"], "කම්බි බැඳ බේස් දැමීම (4x4)": ["கம்பி கட்டி அடித்தளம் இடுதல் (4x4)", "Reinforced column base (4x4)"], "ටයි බීම් (9x9)": ["டை பீம் (9x9)", "Tie beam (9x9)"], "ටයි බීම් (9x12)": ["டை பீம் (9x12)", "Tie beam (9x12)"], "කොලම් කොන්ක්‍රීට් (9x3)": ["தூண் கொங்கிறீற் (9x3)", "Column concrete (9x3)"], "කොලම් කොන්ක්‍රීට් (9x12)": ["தூண் கொங்கிறீற் (9x12)", "Column concrete (9x12)"], "අඟල් 6 ගඩොල් බැඳීම": ["6 அங்குல செங்கல் கட்டுதல்", "6 inch brickwork"], "අඟල් 9 ගඩොල් බැඳීම": ["9 அங்குல செங்கல் கட்டுதல்", "9 inch brickwork"], "බ්ලොක් ගල් බැඳීම": ["புளொக் கல் கட்டுதல்", "Block work"], "අඟල් 4 ලින්ටන්": ["4 அங்குல லிண்டல்", "4 inch lintel"], "පොළොව කොන්ක්‍රීට් කිරීම": ["தரைக் கொங்கிறீற் இடுதல்", "Floor concreting"], "පොඩි උළුවහු තැබීම": ["சிறிய நிலை பொருத்துதல்", "Fixing small door/window frames"], "ලොකු උළුවහු තැබීම": ["பெரிய நிலை பொருத்துதல்", "Fixing large door/window frames"], "කපරාරු ඇතුළ": ["உட்புறப் பூச்சு", "Internal plastering"], "කපරාරු පිටත": ["வெளிப்புறப் பூச்சு", "External plastering"], "බීම් කපරාරු": ["பீம் பூச்சு", "Beam plastering"], "කොලම් කපරාරු": ["தூண் பூச்சு", "Column plastering"], "පොටි ඇද (තීන්ත කෝට් 2ක්)": ["புட்டி பூசுதல் (2 கோட் பெயிண்ட்)", "Wall putty (2 coats of paint)"], "පොටි ඇද (තීන්ත කෝට් 1ක්)": ["புட்டி பூசுதல் (1 கோட் பெயிண்ட்)", "Wall putty (1 coat of paint)"], "පොළොව කපා සුද මැදීම": ["தரை தயார் செய்து வெள்ளைச் சீமெந்து தேய்த்தல்", "Floor preparation and smooth finish"], "පිටත කපරාරුව සහ සුද මැදීම": ["வெளிப்புறப் பூச்சும் மெருகூட்டலும்", "External plastering and smooth finish"], "පැන්ට්‍රි ලෑලි ගැසීම (2x10)": ["சமையலறைத் தட்டு அமைத்தல் (2x10)", "Pantry slab (2x10)"], "වෝටර් බේස් කිරීම": ["நீர்சார் பெயிண்ட் பூசுதல்", "Water-based coating"], "බදාම කපා ටයිල් කිරීම": ["சாந்து வெட்டி ஓடு பதித்தல்", "Tiling (including bed preparation)"], "ස්කේටන් ගැසීම": ["ஸ்கர்ட்டிங் பதித்தல்", "Skirting"], "පඩිපෙළ බදාම කපා ටයිල් කිරීම": ["படிக்கட்டு ஓடு பதித்தல்", "Staircase tiling"], "නාන කාමරයේ සියලු වැඩ නිමාව (5x6)": ["குளியலறை முழு வேலை (5x6)", "Complete bathroom work (5x6)"], "නාන කාමරයේ සියලු වැඩ නිමාව (8x6)": ["குளியலறை முழு வேலை (8x6)", "Complete bathroom work (8x6)"], "සැටලින්": ["சற்றலின் பூச்சு", "Satin finish"], "සැටලින් බීම්": ["பீம் சற்றலின் பூச்சு", "Satin finish on beams"], "වෝටර් ප්‍රූෆින්": ["நீர்த்தடுப்பு", "Waterproofing"], "පේන්ට් කිරීම": ["பெயிண்ட் பூசுதல்", "Painting"], "දළඹ පේන්ට් කිරීම": ["டெக்ஸ்சர் பெயிண்ட் பூசுதல்", "Textured painting"], "වැහි ගාඩිය දැමීම": ["மழைநீர் பீலி பொருத்துதல்", "Rain gutter installation"], "පඩිපෙළ දැමීම": ["படிக்கட்டு அமைத்தல்", "Staircase construction"], "පේන්ට්: පොටි කෝට් 02 ඇද කපා පිලර් කිරීම": ["பெயிண்ட்: 2 கோட் புட்டி பூசி, தேய்த்து, பில்லர் அடித்தல்", "Paint: Putty 2 coats, sanding and filler"], "පේන්ට්: පොටි කෝට් 02 ඇද කපා පිලර් කිරීම සහ තීන්ත ආලේප කිරීම": ["பெயிண்ட்: 2 கோட் புட்டி, தேய்த்தல், பில்லர் மற்றும் பெயிண்ட் பூசுதல்", "Paint: Putty 2 coats, sanding, filler and painting"], "පේන්ට්: තීන්ත කෝට් 02 ආලේප කිරීම (ඇතුළත)": ["பெயிண்ட்: 2 கோட் பெயிண்ட் பூசுதல் (உட்புறம்)", "Paint: Painting 2 coats (interior)"], "පේන්ට්: තීන්ත කෝට් 02 ආලේප කිරීම (පිටත)": ["பெயிண்ட்: 2 கோட் பெயிண்ட் பூசுதல் (வெளிப்புறம்)", "Paint: Painting 2 coats (exterior)"], "පේන්ට්: වහල සෝදා තීන්ත ආලේප කිරීම": ["பெயிண்ட்: கூரை கழுவி பெயிண்ட் பூசுதல்", "Paint: Roof washing and painting"], "පේන්ට්: දොර ජනෙල් වෝටර් බේස් කිරීම (එක පැත්තක්)": ["பெயிண்ட்: கதவு ஜன்னல் நீர்சார் பெயிண்ட் (ஒரு பக்கம்)", "Paint: Water-based coating for doors and windows (one side)"], "පේන්ට්: ටයිටේනියම්": ["பெயிண்ட்: டைட்டேனியம் பூச்சு", "Paint: Titanium coating"], "පේන්ට්: වෝටර් ප්‍රූෆ් කිරීම": ["பெயிண்ட்: நீர்த்தடுப்பு வேலை", "Paint: Waterproofing application"], "කියුබ් 01": ["1 கியூப்", "per cube"], "ඝන කියුබ් අඩි": ["கன அடி", "cubic ft"], "දික් අඩි": ["நீள அடி", "linear ft"], "වර්ග අඩි": ["சதுர அடி", "sq ft"], "සම්පූර්ණ": ["முழுவதும்", "complete"], "බිම් මහල": ["தரைத் தளம்", "Ground floor"], "දෙවන මහල": ["இரண்டாம் மாடி", "Second floor"], "තෙවන මහල": ["மூன்றாம் மாடி", "Third floor"], "එකතුව": ["மொத்தம்", "Total"], "අත්තිකාරම් මුදල්": ["முற்பணம்", "Advance paid"], "ඉතිරිය": ["நிலுவை", "Balance due"], "නිවසේ අවසන් කළ වැඩ සඳහා මුදල් ලබා ගැනීම": ["வீட்டில் முடித்த வேலைகளுக்கான கட்டணச் சீட்டு", "Bill for completed work on your house"], "දෙවන මහලේ ඇතුළත කපරාරු වර්ග අඩි": ["இரண்டாம் மாடி உட்புறப் பூச்சு (சதுர அடி)", "Second floor internal plastering (sq ft)"], "දෙවන මහලේ පිටත කපරාරු වර්ග අඩි": ["இரண்டாம் மாடி வெளிப்புறப் பூச்சு (சதுர அடி)", "Second floor external plastering (sq ft)"], "වතුර ටැංකිය කොටසේ කපරාරු වර්ග අඩි": ["தண்ணீர்த் தொட்டிப் பகுதி பூச்சு (சதுர அடி)", "Water tank area plastering (sq ft)"], "වතුර ටැංකිය කාමරය සුද ඇදීම වර්ග අඩි": ["தண்ணீர்த் தொட்டி அறை வெள்ளையடித்தல் (சதுர அடி)", "Water tank room whitewashing (sq ft)"], "දොර ජනෙල් තැනීම": ["கதவு ஜன்னல் செய்தல்", "Doors and windows"], "පොඩි උළුවහු": ["சிறிய நிலைகள்", "Small frames"], "ප්‍රධාන දොර": ["பிரதான கதவு", "Main door"], "6 x 6 ජනේල්": ["6 x 6 ஜன்னல்", "6 x 6 windows"], "8 x 9 ජනේල්": ["8 x 9 ஜன்னல்", "8 x 9 windows"], "Fan light": ["காற்றோட்ட ஜன்னல்", "Fan light"], "දෙවන මහලේ ඇතුළත බීම් සහ කණු කපරාරු වර්ග අඩි": ["இரண்டாம் மாடி உட்புற பீம் மற்றும் தூண் பூச்சு", "Second floor internal beam and column plastering"], "බිම් මහලේ ඇතුළත": ["தரைத் தள உட்புறம்", "Ground floor interior"], "කණු සහ බීම් කපරාරු වර්ග අඩි": ["தூண் மற்றும் பீம் பூச்சு (சதுர அடி)", "Column and beam plastering (sq ft)"], "බිම් මහලේ පිටත කණු සහ බීම් කපරාරු වර්ග අඩි": ["தரைத் தள வெளிப்புற தூண் மற்றும் பீம் பூச்சு", "Ground floor external column and beam plastering"], "බිම් මහලේ ඉතිරි වූ කපරාරු වර්ග අඩි": ["தரைத் தளத்தில் மீதமிருந்த பூச்சு (சதுர அடி)", "Ground floor remaining plastering (sq ft)"], "හුලන් සෑදීම වැඩ දින": ["காற்றோட்டத் துளை அமைத்தல் (வேலை நாட்கள்)", "Ventilation openings (work days)"], "තාප්පය 8 x 8 කණු දැමීම දික් අඩි": ["மதில் 8 x 8 தூண் இடுதல் (நீள அடி)", "Boundary wall 8 x 8 posts (linear ft)"], "9 x 6 ගඩොල් බැඳීම": ["9 x 6 செங்கல் கட்டுதல்", "9 x 6 brickwork"], "ලින්ටන් අඩි": ["லிண்டல் (அடி)", "Lintel (ft)"]};
+const LANGS=[['si','සිංහල'],['ta','தமிழ்'],['en','English']];
+const mine=()=>store.get('words')||{};
+function auto(s,i){
+ if(TR[s])return TR[s][i];
+ for(let f=0;f<3;f++)for(const p of P){const u=p.u&&p.u!=='01'?p.u:'';
+  if(s===`${F[f]} ${p.n}${u?' '+u:''}`&&TR[p.n])return `${TR[F[f]][i]} - ${TR[p.n][i]}${u&&TR[u]?' ('+TR[u][i]+')':''}`}
+ return null}
+function L(s){const l=S.lang||'si';if(l==='si')return s;const k=s.trim();return mine()[l+'|'+k]||auto(k,l==='ta'?0:1)||s}
+let missKey='';
+function renderLang(){
+ const l=S.lang||'si';for(const [k] of LANGS)$('l-'+k).className=k===l?'main':'';
+ const need=l==='si'?[]:[...new Set([S.title,...S.rows.map(x=>x.d)].map(s=>String(s).trim()))].filter(s=>s&&!auto(s,l==='ta'?0:1));
+ const key=l+JSON.stringify(need);if(key===missKey)return;missKey=key;
+ $('miss').replaceChildren(...(need.length?[el('p',{textContent:'මේ පේළිවලට පරිවර්තනයක් නැහැ. අවශ්‍ය නම් මෙතන ලියන්න (මතක තියාගන්නවා).'}),...need.map(s=>el('label',{},s,el('input',{lang:l,value:mine()[l+'|'+s]||'',oninput(e){const w=mine();w[l+'|'+s]=e.target.value;store.set('words',w);clearTimeout(timer);timer=setTimeout(preview,300)}})))]:[]))}
+$('langs').append(...LANGS.map(([k,n])=>el('button',{id:'l-'+k,textContent:n,onclick(){S.lang=k;update()}})));
 logo.onload=preview;logo.src=LOGO;
-document.fonts.ready.then(async()=>{await Promise.allSettled(["22px 'Noto Sans Sinhala'","700 22px 'Noto Sans Sinhala'","54px 'Archivo Black'","23px Arimo"].map(f=>document.fonts.load(f,'අ A')));preview()});
+document.fonts.ready.then(async()=>{await Promise.allSettled(["22px 'Noto Sans Sinhala'","700 22px 'Noto Sans Sinhala'","600 22px 'Noto Sans Tamil'","800 22px 'Noto Sans Tamil'","54px 'Archivo Black'","23px Arimo"].map(f=>document.fonts.load(f,'අ அ A')));preview()});
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
 </body>
