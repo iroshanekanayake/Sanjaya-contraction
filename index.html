@@ -103,7 +103,12 @@ section{border-radius:22px}input,select,textarea{border-radius:14px;box-shadow:i
 <button class="main" data-go="bill">බිල් එක හදන්න</button></div>
 <div class="page" id="v-bill" hidden><section><h2>පාරිභෝගිකයා</h2><div class="g">
 <label class="wide">නම සහ ලිපිනය<textarea id="cust" rows="3"></textarea></label>
-<label class="wide">බිලේ මාතෘකාව<input id="title"></label></div></section><section><h2>ලිස්ට් එකෙන් වැඩක් දාන්න</h2><div class="g">
+<label class="wide">බිලේ මාතෘකාව<input id="title"></label></div></section><section><h2>පොතේ ලියපු බිල ෆොටෝ එකෙන්</h2><p>ටයිප් කරන්න අපහසු නම් පොතේ ලියලා ෆොටෝ එකක් ගන්න. පේළියකට එක වැඩක් පැහැදිලිව ලියන්න.</p>
+<div class="btns"><button class="main" id="snap">කැමරාවෙන් ගන්න</button><button id="gal">ගැලරියෙන් ගන්න</button></div><input id="fcam" type="file" accept="image/*" capture="environment" hidden><input id="fgal" type="file" accept="image/*" hidden>
+<div id="smsg3" role="status"></div>
+<label>කියවපු පේළි (වැරදි හදන්න): විස්තරය | ප්‍රමාණය | එකක ගාන<textarea id="scan" rows="8" placeholder="# බිම් මහල&#10;ඇතුළත කපරාරු | 467 | 75"></textarea></label><div id="ssum"></div>
+<button class="main" id="sadd">බිලට එකතු කරන්න</button>
+<details><summary>API key නැතුව කරන්න</summary><p>1. පහළ බොත්තමෙන් උපදෙස් copy කරන්න. 2. Claude හෝ Gemini app එකට ෆොටෝ එකත් උපදෙසුත් දාන්න. 3. ලැබෙන පේළි උඩ කොටුවේ paste කරන්න.</p><button id="cp">උපදෙස් copy කරන්න</button></details></section><section><h2>ලිස්ට් එකෙන් වැඩක් දාන්න</h2><div class="g">
 <label class="wide">වැඩේ<select id="pick"></select></label>
 <label>මහල<select id="floor"><option value="0">බිම් මහල</option><option value="1">දෙවන මහල</option><option value="2">තෙවන මහල</option></select></label>
 <label>ප්‍රමාණය (අඩි / ගණන)<input id="q" type="number" inputmode="decimal" min="0" step="any"></label>
@@ -117,6 +122,7 @@ section{border-radius:22px}input,select,textarea{border-radius:14px;box-shadow:i
 <label>බිම් මහල<input id="n0" type="number" inputmode="decimal" step="any"></label><label>දෙවන මහල<input id="n1" type="number" inputmode="decimal" step="any"></label><label>තෙවන මහල<input id="n2" type="number" inputmode="decimal" step="any"></label>
 <button class="main wide" id="addItem">ලිස්ට් එකට දාන්න</button><div class="wide" id="imsg" role="status"></div></div></section></div>
 <div class="page" id="v-set" hidden><section><h2>සැකසුම්</h2><label>Theme</label><div class="pick" id="themes"></div><label>Wallpaper</label><div class="pick" id="walls"></div><div class="btns"><button id="demo">ඩිමෝ බිල එක පෙන්වන්න</button><button id="reset">මුල් මිල ගණන් ආපහු ගන්න</button></div><div id="smsg" role="status"></div></section>
+<section><h2>ෆොටෝ කියවීම</h2><p>aistudio.google.com එකෙන් Gemini API key එකක් හදලා මෙතන දාන්න. Key එක මේ ෆෝන් එකේ විතරයි තියෙන්නේ. නොමිලේ (free tier) යවන ෆොටෝ Google ඔවුන්ගේ සේවා දියුණු කරන්න පාවිච්චි කරන්න පුළුවන්.</p><label>API key<input id="gkey" type="password" autocomplete="off"></label><label>Model<input id="gmodel"></label></section>
 <section><h2>ෆෝන් එකට install කරන්න</h2><p>GitHub Pages ලින්ක් එක Chrome එකෙන් අරින්න. ඊට පස්සේ ⋮ මෙනුවෙන් “Add to Home screen” හෝ “Install app” ඔබන්න.</p></section></div>
 </main>
 <script>
@@ -339,6 +345,27 @@ const choose=(k,v)=>{look[k]=v;store.set('look',look);applyLook()};
 $('themes').append(...THEMES.map(([k,n,c])=>{const b=el('button',{onclick:()=>choose('skin',k)},el('i',{style:'background:'+c}),n);b.dataset.pick='skin:'+k;return b}));
 $('walls').append(...WALLS.map(([k,g])=>{const b=el('button',{onclick:()=>choose('wall',k),ariaLabel:'Wallpaper '+k,textContent:k==='none'?'None':''});if(k!=='none'){b.className='wall';b.style.background=g}b.dataset.pick='wall:'+k;return b}));
 applyLook();
+const ASK=`This photo is a handwritten construction bill, mostly in Sinhala. Transcribe it, one item per line, exactly as: description | quantity | unit price
+Start a sub-heading line with #. Keep the original language. Use plain digits without commas or "Rs". If a value is missing or unreadable, leave it empty; never guess. Skip totals, advances, addresses and phone numbers. Output only these lines.`;
+const num=v=>{v=String(v||'').replace(/[,\s]|රු\.?|Rs\.?|\/[-=]/gi,'');return v!==''&&isFinite(v)?v:''};
+function parseScan(){return $('scan').value.split('\n').map(l=>l.trim()).filter(l=>l&&!l.startsWith('```')).map(l=>{if(l.startsWith('#'))return H(l.replace(/^#+\s*/,''));const[d,q,r]=l.split('|');return R(d.trim(),num(q),num(r))})}
+function scanSum(){const a=parseScan(),it=a.filter(x=>!x.h),bad=it.filter(x=>!x.q||!x.r).length;$('ssum').textContent=a.length?`වැඩ ${it.length} · එකතුව ${rs(it.reduce((t,x)=>t+amt(x),0))}${bad?` · පේළි ${bad}ක ගාන් අඩුයි`:''}`:''}
+async function shrink(file){const u=URL.createObjectURL(file);try{const im=new Image();im.src=u;await im.decode();const k=Math.min(1,2000/Math.max(im.width,im.height)),cv=el('canvas',{width:im.width*k,height:im.height*k});cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);return cv.toDataURL('image/jpeg',.9).split(',')[1]}finally{URL.revokeObjectURL(u)}}
+async function readPhoto(e){
+ const file=e.target.files[0],msg=$('smsg3');e.target.value='';if(!file)return;
+ const key=$('gkey').value.trim();if(!key){msg.textContent='API key එක නැහැ. සැකසුම් වල දාන්න, නැත්නම් පහළ "API key නැතුව කරන්න" බලන්න.';return}
+ msg.textContent='ෆොටෝ එක කියවනවා…';$('snap').disabled=$('gal').disabled=true;
+ try{const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent($('gmodel').value.trim()||'gemini-flash-latest')}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{parts:[{text:ASK},{inline_data:{mime_type:'image/jpeg',data:await shrink(file)}}]}]})});
+  const j=await res.json();if(!res.ok)throw Error(j.error?.message||res.status);
+  const t=(j.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('').trim();if(!t)throw Error('empty');
+  $('scan').value=[$('scan').value.trim(),t].filter(Boolean).join('\n');scanSum();msg.textContent='කියවලා ඉවරයි. පොත එක්ක සසඳලා බලන්න.'}
+ catch(err){msg.textContent='කියවන්න බැරි වුණා: '+err.message}
+ finally{$('snap').disabled=$('gal').disabled=false}}
+$('snap').onclick=()=>$('fcam').click();$('gal').onclick=()=>$('fgal').click();$('fcam').onchange=$('fgal').onchange=readPhoto;
+$('scan').oninput=scanSum;
+$('sadd').onclick=()=>{const a=parseScan();if(!a.length)return;S.rows.push(...a);$('scan').value='';scanSum();render();$('smsg3').textContent=`පේළි ${a.length}ක් බිලට එකතු වුණා.`};
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(ASK);$('smsg3').textContent='Copy වුණා.'}catch{$('smsg3').textContent='Copy වුණේ නැහැ.'}};
+for(const[id,k]of[['gkey','gkey'],['gmodel','gmodel']]){$(id).value=store.get(k)||(k==='gmodel'?'gemini-flash-latest':'');$(id).oninput=e=>store.set(k,e.target.value)}
 logo.onload=preview;logo.src=LOGO;
 document.fonts.ready.then(async()=>{await Promise.allSettled(["22px 'Noto Sans Sinhala'","700 22px 'Noto Sans Sinhala'","600 22px 'Noto Sans Tamil'","800 22px 'Noto Sans Tamil'","54px 'Archivo Black'","23px Arimo"].map(f=>document.fonts.load(f,'අ அ A')));preview()});
 </script>
